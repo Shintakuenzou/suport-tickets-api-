@@ -1,0 +1,23 @@
+{
+  "tickets": [
+    {
+      "id": "57e39dc9-62c7-46af-9707-546187432e0e",
+      "equipament": "Teclado",
+      "description": "Teclado não liga",
+      "user_name": "Felipe",
+      "status": "open",
+      "created_at": "2025-10-07T01:27:35.853Z",
+      "updated_at": "2025-10-07T01:27:35.853Z"
+    },
+    {
+      "id": "7a0e7791-be3a-43f1-a4f6-7b00044b69eb",
+      "equipament": "Fonte do PC",
+      "description": "Fonte queimado e precisa de substituição",
+      "user_name": "Larissa",
+      "status": "closed",
+      "created_at": "2025-10-09T00:04:58.768Z",
+      "updated_at": "2025-10-09T00:04:58.768Z",
+      "solucion": "Equipamento trocado"
+    }
+  ]
+}
