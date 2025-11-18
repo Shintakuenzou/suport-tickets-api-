@@ -25,7 +25,7 @@ export class Database {
     fs.writeFile(DATABASE_PATH, JSON.stringify(this.#database));
   }
 
-  insert(table, data) {
+  insert(table: string, data: any) {
     if (Array.isArray(this.#database[table])) {
       this.#database[table].push(data);
     } else {
@@ -35,11 +35,14 @@ export class Database {
     this.#persist();
   }
 
-  select(table, filters) {
+  select(table: string, filters?: Record<string, any>) {
     let data = this.#database[table] ?? [];
+    console.log(filters);
 
-    if (filters) {
-      data = data.filter((row) => {
+    if (filters?.status) {
+      console.log("entrou no filters");
+
+      data = data.filter((row: Record<string, any>) => {
         return Object.entries(filters).some(([key, value]) => {
           return row[key].toLowerCase().includes(value.toLowerCase());
         });
@@ -49,8 +52,11 @@ export class Database {
     return data;
   }
 
-  update(table, id, data) {
-    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+  update(table: string, id: string, data: any) {
+    const rowIndex = this.#database[table].findIndex(
+      (row: any) => row.id === id
+    );
+
     if (rowIndex > -1) {
       this.#database[table][rowIndex] = {
         ...this.#database[table][rowIndex],
@@ -59,9 +65,11 @@ export class Database {
     }
 
     this.#persist();
+
+    return this.#database[table][rowIndex];
   }
 
-  delete(table, id) {
+  delete(table: string, id: string) {
     const rowIndex = this.#database[table].findIndex((row) => row.id === id);
 
     if (rowIndex > -1) {
